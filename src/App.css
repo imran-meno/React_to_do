@@ -1,0 +1,98 @@
+#root {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Heading */
+h2 {
+  color: #222;
+  margin-bottom: 20px;
+}
+
+/* Input */
+input {
+  width: 70%;
+  height: 42px;
+  border-radius: 8px;
+  border: 2px solid #ccc;
+  font-size: 16px;
+  padding-left: 12px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #000;
+}
+
+/* Add Button */
+button {
+  margin-left: 10px;
+  height: 42px;
+  padding: 0 15px;
+  color: white;
+  border-radius: 8px;
+  background-color: #000;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #444;
+}
+
+/* Task Container */
+.item_div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px auto;
+  width: 100%;
+  padding: 12px 15px;
+  background-color: #f4f4f4;
+  border-radius: 10px;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: 0.2s;
+}
+
+.item_div:hover {
+  transform: scale(1.02);
+}
+
+/* Task Text */
+.item_div span {
+  flex: 1;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Button Group */
+.btn_group {
+  display: flex;
+  gap: 10px;
+}
+
+/* Edit Button */
+.edit_btn {
+  background-color: #007bff;
+}
+
+.edit_btn:hover {
+  background-color: #0056b3;
+}
+
+/* Delete Button */
+.delete_btn {
+  background-color: crimson;
+}
+
+.delete_btn:hover {
+  background-color: darkred;
+}
