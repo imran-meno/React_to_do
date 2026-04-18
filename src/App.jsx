@@ -11,7 +11,8 @@ function App() {
   // Add Task
   const AddItem = () => {
     if (input.trim().length === 0) return
-    setItem([...item, input])
+
+    setItem([...item, { task: input, complete: false }])
     setInput('')
   }
 
@@ -24,11 +25,27 @@ function App() {
   // Save Edit
   const saveEdit = (index) => {
     const updated = item.map((val, i) =>
-      i === index ? editValue : val
+      i === index ? { ...val, task: editValue } : val
     )
+
     setItem(updated)
     setEditIndex(null)
     setEditValue('')
+  }
+
+  
+  const handleComplete = (indexToEdit) => {
+    const updated = item.map((task, index) => {
+      if (index === indexToEdit) {
+        return {
+          ...task,
+          complete: !task.complete
+        }
+      }
+      return task
+    })
+
+    setItem(updated)
   }
 
   return (
@@ -51,7 +68,6 @@ function App() {
 
           let content;
 
-          // 🔥 IF-ELSE LOGIC
           if (editIndex === index) {
             content = (
               <>
@@ -61,45 +77,41 @@ function App() {
                 />
 
                 <div className="btn_group">
-                  <button
-                    className="edit_btn"
-                    onClick={() => saveEdit(index)}
-                  >
-                    Save
-                  </button>
-
-                  <button
-                    className="delete_btn"
-                    onClick={() => setEditIndex(null)}
-                  >
-                    Cancel
-                  </button>
+                  <button onClick={() => saveEdit(index)}>Save</button>
+                  <button onClick={() => setEditIndex(null)}>Cancel</button>
                 </div>
               </>
             )
           } else {
             content = (
               <>
-                <span>{task}</span>
+                <span style={{
+                  textDecoration: task.complete ? "line-through" : "none"
+                }}>
+                  {task.task}
+                </span>
 
                 <div className="btn_group">
                   <button
-                    className="edit_btn"
                     onClick={() => {
                       setEditIndex(index)
-                      setEditValue(task)
+                      setEditValue(task.task)
                     }}
                   >
                     Edit
                   </button>
 
-                  <button
-                    className="delete_btn"
-                    onClick={() => deleteItem(index)}
-                  >
+                  <button onClick={() => deleteItem(index)}>
                     Delete
                   </button>
                 </div>
+
+                <input
+                className='check_box'
+                  type="checkbox"
+                  checked={task.complete}
+                  onChange={() => handleComplete(index)}
+                />
               </>
             )
           }

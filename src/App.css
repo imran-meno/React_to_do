@@ -96,3 +96,6 @@ button:hover {
 .delete_btn:hover {
   background-color: darkred;
 }
+.check_box{
+  width: 20px;
+}
